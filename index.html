@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVault Pro 2026</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="logo-box">NV</div>
+        <span class="logo-text">NOVAL STORE</span>
+    </div>
+
+    <div class="nav-right">
+
+        <a href="#" class="nav-icon" onclick="goHome()">
+    <i class="fa-solid fa-house"></i>
+        </a>
+
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount">0</span>
+        </div>
+
+    </div>
+</nav>
+<section class="hero">
+    <div class="overlay">
+
+       <h1>JUAL BELI AKUN GAME</h1>  
+
+        <span>TERPERCAYA</span>
+
+        <p>
+            Ribuan akun game berkualitas.<br>
+            Aman, cepat, dan transparan.<br>
+            Garansi 30 Hari.
+        </p>
+
+        <div class="hero-btn">
+          
+      
+            <div class="hero-btn">
+    <button class="btn-market" onclick="goToMarketplace()">
+        Jelajahi Marketplace
+    </button>
+
+    <button class="btn-sell" onclick="openSellModal()">
+        + Jual Akunmu
+    </button>
+</div>
+
+        <div class="stats">
+            <div>🛡️ Garansi 30 Hari</div>
+            <div>👥 10.000+ Member</div>
+            <div>⚡ Transaksi Instan</div>
+        </div>
+
+    </div>
+</section>
+
+<section id="marketplace">
+    <h2>Marketplace</h2>
+
+    <input
+        id="searchInput"
+        type="text"
+        placeholder="Cari akun..."
+        onkeyup="renderAccounts()">
+
+    <div id="accountGrid"></div>
+</section>
+
+<div id="cartDrawer" class="drawer">
+
+    <h2 style="padding:15px;">🛒 Keranjang</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+
+        <div>
+            <small>Total</small><br>
+            <b id="cartTotal">Rp 0</b>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+
+            <button class="close-cart"
+                onclick="toggleCart()">
+                Batal
+            </button>
+
+            <button class="checkout-btn"
+                onclick="checkoutCart()">
+                Pesan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+  
+<div id="sellModal" class="sell-modal">
+
+<div class="sell-box">
+
+<h2>Jual Akun Game</h2>
+
+<select>
+<option>Mobile Legends</option>
+<option>Free Fire</option>
+<option>Valorant</option>
+<option>PUBG Mobile</option>
+</select>
+
+<div class="row">
+<input type="text" placeholder="Rank / Level">
+<input type="number" placeholder="Harga (Rp)">
+</div>
+
+<textarea placeholder="Deskripsi Singkat"></textarea>
+
+<input type="file" id="imageInput" accept="image/*">
+
+<img id="previewImage"
+style="width:100%;margin-top:15px;border-radius:15px;display:none;">
+
+<div class="btn-group">
+<button onclick="closeSellModal()" class="cancel">
+Batal
+</button>
+
+<button class="publish" onclick="kirimIklan()">
+    Kirim
+</button>
+</div>
+
+</div>
+
+</div>
+
+<footer class="footer">
+
+
+
+    <div class="footer-top">
+        <h2 class="footer-logo">🎮 NOVAL STORE</h2>
+        <p>
+            Platform jual beli akun game terpercaya dan aman di Indonesia.
+        </p>
+
+        <div class="social-icons">
+            <a href="https://wa.me/6285383826046"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>NAVIGASI</h3>
+            <a href="#marketplace">Marketplace</a>
+            <a href="#">Jual Akun</a>
+            <a href="#">Testimoni</a>
+        </div>
+
+        <div>
+            <h3>KOMUNITAS</h3>
+            <a href="#">Discord</a>
+            <a href="#">Telegram</a>
+            <a href="#">Instagram</a>
+        </div>
+
+        <div>
+            <h3>LEGAL</h3>
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#">Privasi</a>
+            <a href="#">Kontak</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 NOVAL STORE. All Rights Reserved.
+    </div>
+
+</>
+
+<!-- TOMBOL WHATSAPP MENGAMBANG -->
+<a href="https://wa.me/6285383826046"
+   class="floating-wa"
+   id="waButton">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- MODAL DETAIL AKUN -->
+<div id="detailModal" class="detail-modal">
+
+    <div class="detail-box">
+      
+        <span class="close-detail" onclick="closeDetail()">
+            &times;
+        </span>
+
+        <img id="detailImage" alt="Detail Akun">
+
+        <h2 id="detailTitle"></h2>
+
+        <p id="detailGame"></p>
+
+        <div id="detailPrice"></div>
+
+        <button class="detail-buy-btn"
+            onclick="buyNow(document.getElementById('detailTitle').innerText)">
+            💰 Bayar Sekarang
+        </button>
+
+      </div>
+
+</div>
+
+
+</body>
+</html>
